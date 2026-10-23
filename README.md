@@ -1,6 +1,6 @@
 # quanttide-learn-toolkit
 
-量潮学习管理工具箱——语言无关的 toolkit 包集合（`packages/`），各语言包独立演进。
+量潮学习管理标准库——语言无关的 toolkit 包集合（`packages/`），各语言包独立演进。
 
 ## 结构
 
