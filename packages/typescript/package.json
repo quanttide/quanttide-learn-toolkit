@@ -1,7 +1,7 @@
 {
   "name": "quanttide-learn",
   "version": "0.1.0",
-  "description": "量潮学习管理 TypeScript SDK（Learner × Completion + Schedule + Task 领域模型）",
+  "description": "量潮学习管理 TypeScript SDK（Class / Enrollment / Learner / LearnArtifact 领域模型）",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

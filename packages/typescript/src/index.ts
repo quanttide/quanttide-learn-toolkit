@@ -1,6 +1,10 @@
 export type {
-  CompletionStatus,
+  ClassStatus,
   Learner,
+  Class,
+  Enrollment,
+  LearnArtifact,
+  CompletionStatus,
   Completion,
   Task,
   Schedule,

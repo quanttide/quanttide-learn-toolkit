@@ -2,7 +2,7 @@
 
 量潮学习管理 TypeScript SDK。
 
-领域模型（Learner × Completion + Schedule + Task）实现自 [docs/specification](https://github.com/quanttide/quanttide-specification-of-learning-management)，字段与 JSON 契约一一对应（snake_case，无 case 转换层）。
+领域模型（Class / Enrollment / Learner / LearnArtifact）实现自 [docs/specification](https://github.com/quanttide/quanttide-specification-of-learning-management)，字段与 JSON 契约一一对应（snake_case，无 case 转换层）。旧 Completion / Schedule / Task 模型冻结，待旧接口下线后移除。
 
 ## 安装
 
@@ -13,18 +13,20 @@ npm install quanttide-learn
 ## 使用
 
 ```ts
-import type { Learner, Completion, Schedule, Task } from "quanttide-learn";
+import type { Class, Enrollment, Learner, LearnArtifact } from "quanttide-learn";
 
-const schedule: Schedule = {
-  id: "schedule-agent-engineer",
-  title: "智能体工程师训练营",
-  tasks: [
-    {
-      id: "task-data-second-brain",
-      title: "熟悉数据工程第二大脑",
-      description: "达成：至少一条建议经 Issue 讨论达成共识后进入 PR。",
-    },
-  ],
+const cls: Class = {
+  id: "demo-programming-1",
+  course: "demo-code",
+  name: "首期",
+  status: "recruiting",
+  quota: "免费 3~5 名",
+};
+
+const enrollment: Enrollment = {
+  class_id: cls.id,
+  learner_id: "550e8400-e29b-41d4-a716-446655440000",
+  username: "zhangsan",
 };
 ```
 

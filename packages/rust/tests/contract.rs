@@ -1,7 +1,10 @@
 use std::fs;
 use std::path::PathBuf;
 
-use quanttide_learn::{Completion, CompletionStatus, Learner, Schedule, Task};
+use quanttide_learn::{
+    Class, ClassStatus, Completion, CompletionStatus, Enrollment, LearnArtifact, Learner,
+    Schedule, Task,
+};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value;
@@ -40,10 +43,45 @@ fn learner_contract() {
     let learner: Learner = serde_json::from_str(&fixture("learner")).expect("learner");
     assert_eq!(learner.id, "550e8400-e29b-41d4-a716-446655440000");
     assert_eq!(
-        learner.schedule_id.as_deref(),
-        Some("schedule-agent-engineer")
+        learner.user_id.as_deref(),
+        Some("6f9619ff-8b86-d011-b42d-00cf4fc964ff")
     );
     assert_eq!(round_trip(&learner), learner);
+}
+
+#[test]
+fn class_contract() {
+    has_fields("class", &["id", "course", "name", "status"]);
+    let class: Class = serde_json::from_str(&fixture("class")).expect("class");
+    assert_eq!(class.id, "demo-programming-1");
+    assert_eq!(class.status, ClassStatus::Recruiting);
+    assert_eq!(class.quota.as_deref(), Some("免费 3~5 名"));
+    assert_eq!(round_trip(&class), class);
+}
+
+#[test]
+fn enrollment_contract() {
+    has_fields("enrollment", &["class_id", "learner_id", "username"]);
+    let enrollment: Enrollment = serde_json::from_str(&fixture("enrollment")).expect("enrollment");
+    assert_eq!(enrollment.class_id, "demo-programming-1");
+    assert_eq!(enrollment.learner_id, "550e8400-e29b-41d4-a716-446655440000");
+    assert_eq!(enrollment.username, "zhangsan");
+    assert_eq!(round_trip(&enrollment), enrollment);
+}
+
+#[test]
+fn learn_artifact_contract() {
+    has_fields(
+        "learn-artifact",
+        &["id", "learner_id", "class_id", "title", "note", "state", "url"],
+    );
+    let artifact: LearnArtifact =
+        serde_json::from_str(&fixture("learn-artifact")).expect("learn-artifact");
+    assert_eq!(artifact.id, "artifact-chuanchuan");
+    assert_eq!(artifact.class_id, "demo-programming-1");
+    assert_eq!(artifact.action.as_deref(), Some("打开作品 →"));
+    assert_eq!(artifact.artifact_ref.as_deref(), Some("artifact-office-1"));
+    assert_eq!(round_trip(&artifact), artifact);
 }
 
 #[test]

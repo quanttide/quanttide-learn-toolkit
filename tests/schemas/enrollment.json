@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Enrollment",
+  "description": "班级学员归属：同一班级同一学员幂等，仅 recruiting 班级允许新增。",
+  "properties": {
+    "class_id":   {"type": "string", "description": "→ Class.id"},
+    "learner_id": {"type": "string", "description": "→ Learner.id"},
+    "username":   {"type": "string", "description": "报名时的展示快照"},
+    "created_at": {"type": "string", "description": "报名时间（ISO 8601）"}
+  },
+  "required": ["class_id", "learner_id", "username"]
+}

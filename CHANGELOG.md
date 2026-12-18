@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- 新增 Class、Enrollment、LearnArtifact 三语言模型与 JSON Schema / fixture 契约测试
+- 新增 ClassStatus 三态枚举（recruiting / running / closed）
+
+### Changed
+
+- Learner 契约移除 `schedule_id`；Go / TypeScript / Rust 模型保留该字段并标记废弃，待旧 Schedule 接口下线后移除
+- 旧 Completion / Schedule / Task 模型标记冻结，待旧接口下线后移除
+
 ## [0.1.0] - 2026-08-31
 
 ### Added

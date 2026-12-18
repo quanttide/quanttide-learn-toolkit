@@ -9,7 +9,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import type { Completion, Learner, Schedule, Task } from "../src/index.js";
+import type {
+  Class,
+  Completion,
+  Enrollment,
+  Learner,
+  LearnArtifact,
+  Schedule,
+  Task,
+} from "../src/index.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "tests");
 const FIXTURES = join(ROOT, "fixtures");
@@ -43,11 +51,42 @@ describe("contract", () => {
     hasRequired(data, "learner");
     const learner = JSON.parse(fixture("learner")) as Learner;
     expect(learner.id).toBe("550e8400-e29b-41d4-a716-446655440000");
-    expect(learner.schedule_id).toBe("schedule-agent-engineer");
+    expect(learner.user_id).toBe("6f9619ff-8b86-d011-b42d-00cf4fc964ff");
     expect(roundTrip(learner)).toEqual(learner);
   });
 
-  it("completion 覆盖 Schema 必填字段，status 为二元枚举", () => {
+  it("class 覆盖 Schema 必填字段，status 为三态枚举", () => {
+    const data = fixtureDict("class");
+    hasRequired(data, "class");
+    const cls = JSON.parse(fixture("class")) as Class;
+    expect(cls.id).toBe("demo-programming-1");
+    expect(["recruiting", "running", "closed"]).toContain(cls.status);
+    expect(cls.quota).toBe("免费 3~5 名");
+    expect(roundTrip(cls)).toEqual(cls);
+  });
+
+  it("enrollment 覆盖 Schema 必填字段，关联班级与学员", () => {
+    const data = fixtureDict("enrollment");
+    hasRequired(data, "enrollment");
+    const enrollment = JSON.parse(fixture("enrollment")) as Enrollment;
+    expect(enrollment.class_id).toBe("demo-programming-1");
+    expect(enrollment.learner_id).toBe("550e8400-e29b-41d4-a716-446655440000");
+    expect(enrollment.username).toBe("zhangsan");
+    expect(roundTrip(enrollment)).toEqual(enrollment);
+  });
+
+  it("learn-artifact 覆盖 Schema 必填字段，只引用办公产物", () => {
+    const data = fixtureDict("learn-artifact");
+    hasRequired(data, "learn-artifact");
+    const artifact = JSON.parse(fixture("learn-artifact")) as LearnArtifact;
+    expect(artifact.id).toBe("artifact-chuanchuan");
+    expect(artifact.class_id).toBe("demo-programming-1");
+    expect(artifact.action).toBe("打开作品 →");
+    expect(artifact.artifact_ref).toBe("artifact-office-1");
+    expect(roundTrip(artifact)).toEqual(artifact);
+  });
+
+  it("completion 覆盖 Schema 必填字段，status 为二元枚举（冻结模型）", () => {
     const data = fixtureDict("completion");
     hasRequired(data, "completion");
     const completion = JSON.parse(fixture("completion")) as Completion;
@@ -57,7 +96,7 @@ describe("contract", () => {
     expect(roundTrip(completion)).toEqual(completion);
   });
 
-  it("task 覆盖 Schema 必填字段，且类型与关键值符合预期", () => {
+  it("task 覆盖 Schema 必填字段（冻结模型）", () => {
     const data = fixtureDict("task");
     hasRequired(data, "task");
     const task = JSON.parse(fixture("task")) as Task;
@@ -66,7 +105,7 @@ describe("contract", () => {
     expect(roundTrip(task)).toEqual(task);
   });
 
-  it("schedule 覆盖 Schema 必填字段，tasks 为 Task 有序数组", () => {
+  it("schedule 覆盖 Schema 必填字段，tasks 为 Task 有序数组（冻结模型）", () => {
     const data = fixtureDict("schedule");
     hasRequired(data, "schedule");
     const schedule = JSON.parse(fixture("schedule")) as Schedule;
