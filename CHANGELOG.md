@@ -6,11 +6,15 @@
 
 - 新增 Class、Enrollment、LearnArtifact 三语言模型与 JSON Schema / fixture 契约测试
 - 新增 ClassStatus 三态枚举（recruiting / running / closed）
+- Learner 新增展示字段 `name`、`badge`、`note`；LearnArtifact 新增 `class_name` 班级展示名
 
 ### Changed
 
-- Learner 契约移除 `schedule_id`；Go / TypeScript / Rust 模型保留该字段并标记废弃，待旧 Schedule 接口下线后移除
-- 旧 Completion / Schedule / Task 模型标记冻结，待旧接口下线后移除
+- Learner 契约移除 `schedule_id`；展示字段服务学员侧投影，账号资料仍归身份云
+
+### Removed
+
+- 移除旧 Completion / Schedule / Task 模型、Schema、fixture 与契约测试（学习云旧接口已下线）
 
 ## [0.1.0] - 2026-08-31
 
