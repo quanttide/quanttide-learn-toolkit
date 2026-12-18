@@ -9,15 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import type {
-  Class,
-  Completion,
-  Enrollment,
-  Learner,
-  LearnArtifact,
-  Schedule,
-  Task,
-} from "../src/index.js";
+import type { Class, Enrollment, Learner, LearnArtifact } from "../src/index.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "tests");
 const FIXTURES = join(ROOT, "fixtures");
@@ -52,6 +44,9 @@ describe("contract", () => {
     const learner = JSON.parse(fixture("learner")) as Learner;
     expect(learner.id).toBe("550e8400-e29b-41d4-a716-446655440000");
     expect(learner.user_id).toBe("6f9619ff-8b86-d011-b42d-00cf4fc964ff");
+    expect(learner.name).toBe("张三");
+    expect(learner.badge).toBe("1 个游戏");
+    expect(learner.note).toBe("课堂作品示例");
     expect(roundTrip(learner)).toEqual(learner);
   });
 
@@ -81,38 +76,9 @@ describe("contract", () => {
     const artifact = JSON.parse(fixture("learn-artifact")) as LearnArtifact;
     expect(artifact.id).toBe("artifact-chuanchuan");
     expect(artifact.class_id).toBe("demo-programming-1");
+    expect(artifact.class_name).toBe("AI编程班");
     expect(artifact.action).toBe("打开作品 →");
     expect(artifact.artifact_ref).toBe("artifact-office-1");
     expect(roundTrip(artifact)).toEqual(artifact);
-  });
-
-  it("completion 覆盖 Schema 必填字段，status 为二元枚举（冻结模型）", () => {
-    const data = fixtureDict("completion");
-    hasRequired(data, "completion");
-    const completion = JSON.parse(fixture("completion")) as Completion;
-    expect(completion.status).toBe("completed");
-    expect(["completed", "not_completed"]).toContain(completion.status);
-    expect(completion.learner_id).toBe("550e8400-e29b-41d4-a716-446655440000");
-    expect(roundTrip(completion)).toEqual(completion);
-  });
-
-  it("task 覆盖 Schema 必填字段（冻结模型）", () => {
-    const data = fixtureDict("task");
-    hasRequired(data, "task");
-    const task = JSON.parse(fixture("task")) as Task;
-    expect(task.id).toBe("task-data-second-brain");
-    expect(task.title).toBe("熟悉数据工程第二大脑");
-    expect(roundTrip(task)).toEqual(task);
-  });
-
-  it("schedule 覆盖 Schema 必填字段，tasks 为 Task 有序数组（冻结模型）", () => {
-    const data = fixtureDict("schedule");
-    hasRequired(data, "schedule");
-    const schedule = JSON.parse(fixture("schedule")) as Schedule;
-    expect(schedule.id).toBe("schedule-agent-engineer");
-    expect(Array.isArray(schedule.tasks)).toBe(true);
-    expect(schedule.tasks.length).toBe(2);
-    expect(schedule.tasks[0].id).toBe("task-data-second-brain");
-    expect(roundTrip(schedule)).toEqual(schedule);
   });
 });

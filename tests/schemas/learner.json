@@ -2,10 +2,13 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "type": "object",
   "title": "Learner",
-  "description": "学习管理领域的学习者主体，不复制账号资料。",
+  "description": "学习管理领域的学习者主体，不复制账号资料；展示字段服务学员侧投影。",
   "properties": {
     "id":      {"type": "string", "description": "本领域学习者 ID"},
-    "user_id": {"type": "string", "description": "可选，qtcloud-auth sub；报名建立学员时必填"}
+    "user_id": {"type": "string", "description": "可选，qtcloud-auth sub；报名建立学员时必填"},
+    "name":    {"type": "string", "description": "可选，展示名称（真名口径）"},
+    "badge":   {"type": "string", "description": "可选，学员卡右上角计数文案"},
+    "note":    {"type": "string", "description": "可选，学员卡导语"}
   },
   "required": ["id"]
 }

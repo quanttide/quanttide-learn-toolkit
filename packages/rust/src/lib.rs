@@ -20,9 +20,12 @@ pub struct Learner {
     pub id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
-    /// Deprecated: legacy Schedule reference, frozen until the old interfaces are retired.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub schedule_id: Option<String>,
+    pub name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub badge: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
 }
 
 /// Learning class: the organizing object for teaching and enrollment.
@@ -62,6 +65,8 @@ pub struct LearnArtifact {
     pub id: String,
     pub learner_id: String,
     pub class_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub class_name: Option<String>,
     pub title: String,
     pub note: String,
     pub state: String,
@@ -70,51 +75,4 @@ pub struct LearnArtifact {
     pub action: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub artifact_ref: Option<String>,
-}
-
-/// Binary completion status enum.
-///
-/// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum CompletionStatus {
-    Completed,
-    NotCompleted,
-}
-
-/// Completion record for a learner and task.
-///
-/// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Completion {
-    pub id: String,
-    pub learner_id: String,
-    pub task_id: String,
-    pub status: CompletionStatus,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
-}
-
-/// Smallest self-contained learning-by-doing unit.
-///
-/// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Task {
-    pub id: String,
-    pub title: String,
-    pub description: String,
-}
-
-/// Ordered collection of tasks.
-///
-/// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Schedule {
-    pub id: String,
-    pub title: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    pub tasks: Vec<Task>,
 }

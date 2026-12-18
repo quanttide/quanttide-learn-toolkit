@@ -55,6 +55,9 @@ func TestContractLearner(t *testing.T) {
 	if learner.ID != "550e8400-e29b-41d4-a716-446655440000" || learner.UserID != "6f9619ff-8b86-d011-b42d-00cf4fc964ff" {
 		t.Fatalf("learner = %+v", learner)
 	}
+	if learner.Name != "张三" || learner.Badge != "1 个游戏" || learner.Note != "课堂作品示例" {
+		t.Fatalf("learner display = %+v", learner)
+	}
 	if !reflect.DeepEqual(roundTrip(t, learner), learner) {
 		t.Fatalf("learner round-trip mismatch")
 	}
@@ -97,55 +100,10 @@ func TestContractLearnArtifact(t *testing.T) {
 	if err := json.Unmarshal(data, &artifact); err != nil {
 		t.Fatal(err)
 	}
-	if artifact.ID != "artifact-chuanchuan" || artifact.ClassID != "demo-programming-1" || artifact.Action != "打开作品 →" || artifact.ArtifactRef != "artifact-office-1" {
+	if artifact.ID != "artifact-chuanchuan" || artifact.ClassID != "demo-programming-1" || artifact.ClassName != "AI编程班" || artifact.Action != "打开作品 →" || artifact.ArtifactRef != "artifact-office-1" {
 		t.Fatalf("learn-artifact = %+v", artifact)
 	}
 	if !reflect.DeepEqual(roundTrip(t, artifact), artifact) {
 		t.Fatalf("learn-artifact round-trip mismatch")
-	}
-}
-
-func TestContractCompletion(t *testing.T) {
-	data := fixture(t, "completion")
-	hasFields(t, data, "id", "learner_id", "task_id", "status")
-	var completion learn.Completion
-	if err := json.Unmarshal(data, &completion); err != nil {
-		t.Fatal(err)
-	}
-	if completion.Status != learn.CompletionStatusCompleted || completion.LearnerID != "550e8400-e29b-41d4-a716-446655440000" {
-		t.Fatalf("completion = %+v", completion)
-	}
-	if !reflect.DeepEqual(roundTrip(t, completion), completion) {
-		t.Fatalf("completion round-trip mismatch")
-	}
-}
-
-func TestContractTask(t *testing.T) {
-	data := fixture(t, "task")
-	hasFields(t, data, "id", "title", "description")
-	var task learn.Task
-	if err := json.Unmarshal(data, &task); err != nil {
-		t.Fatal(err)
-	}
-	if task.ID != "task-data-second-brain" || task.Title != "熟悉数据工程第二大脑" {
-		t.Fatalf("task = %+v", task)
-	}
-	if !reflect.DeepEqual(roundTrip(t, task), task) {
-		t.Fatalf("task round-trip mismatch")
-	}
-}
-
-func TestContractSchedule(t *testing.T) {
-	data := fixture(t, "schedule")
-	hasFields(t, data, "id", "title", "tasks")
-	var schedule learn.Schedule
-	if err := json.Unmarshal(data, &schedule); err != nil {
-		t.Fatal(err)
-	}
-	if schedule.ID != "schedule-agent-engineer" || len(schedule.Tasks) != 2 || schedule.Tasks[0].ID != "task-data-second-brain" {
-		t.Fatalf("schedule = %+v", schedule)
-	}
-	if !reflect.DeepEqual(roundTrip(t, schedule), schedule) {
-		t.Fatalf("schedule round-trip mismatch")
 	}
 }

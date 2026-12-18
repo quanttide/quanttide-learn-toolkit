@@ -5,7 +5,6 @@
  * 字段与 JSON 契约一一对应（snake_case），不做 case 转换层。
  *
  * 核心模型：Class、Enrollment、Learner、LearnArtifact。
- * 旧的 Completion、Schedule、Task 标记冻结，待旧接口下线后移除。
  */
 
 /** 班级生命周期三态枚举。 */
@@ -17,8 +16,12 @@ export interface Learner {
   id: string;
   /** 可选，qtcloud-auth sub；报名建立学员时必填 */
   user_id?: string;
-  /** @deprecated 旧 Schedule 引用，冻结待移除 */
-  schedule_id?: string;
+  /** 可选，展示名称（真名口径） */
+  name?: string;
+  /** 可选，学员卡右上角计数文案 */
+  badge?: string;
+  /** 可选，学员卡导语 */
+  note?: string;
 }
 
 /** Class（班级）：教学组织与招生的核心对象；展示投影留在 qtclass。 */
@@ -65,6 +68,8 @@ export interface LearnArtifact {
   learner_id: string;
   /** → Class.id */
   class_id: string;
+  /** 可选，作品所属班级展示名（如“AI编程班”） */
+  class_name?: string;
   /** 作品名 */
   title: string;
   /** 一句话说明 */
@@ -77,32 +82,4 @@ export interface LearnArtifact {
   action?: string;
   /** 可选，→ 办公云 Artifact.id */
   artifact_ref?: string;
-}
-
-/** 完成状态二元枚举。@deprecated 冻结模型。 */
-export type CompletionStatus = "completed" | "not_completed";
-
-/** Completion（完成记录）。@deprecated 冻结模型，待旧接口下线后移除。 */
-export interface Completion {
-  id: string;
-  learner_id: string;
-  task_id: string;
-  status: CompletionStatus;
-  created_at?: string;
-  updated_at?: string;
-}
-
-/** Task（任务）。@deprecated 冻结模型，待旧接口下线后移除。 */
-export interface Task {
-  id: string;
-  title: string;
-  description: string;
-}
-
-/** Schedule（学习路径）。@deprecated 冻结模型，待旧接口下线后移除。 */
-export interface Schedule {
-  id: string;
-  title: string;
-  description?: string;
-  tasks: Task[];
 }

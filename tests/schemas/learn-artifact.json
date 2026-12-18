@@ -4,14 +4,15 @@
   "title": "LearnArtifact",
   "description": "学生作品：学习过程中形成的作品及其班级归属，只引用办公云 Artifact，不复制实体。",
   "properties": {
-    "id":           {"type": "string", "description": "作品标识"},
-    "learner_id":   {"type": "string", "description": "→ Learner.id"},
-    "class_id":     {"type": "string", "description": "→ Class.id"},
-    "title":        {"type": "string", "description": "作品名"},
-    "note":         {"type": "string", "description": "一句话说明"},
-    "state":        {"type": "string", "description": "作品状态（已完成 / 进行中 / 已同步 / 已收录 / 已封版 / 配套材料）"},
-    "url":          {"type": "string", "description": "作品地址"},
-    "action":       {"type": "string", "description": "可选，链接文案（如“打开作品 →”）"},
+    "id":         {"type": "string", "description": "作品标识"},
+    "learner_id": {"type": "string", "description": "→ Learner.id"},
+    "class_id":   {"type": "string", "description": "→ Class.id"},
+    "class_name": {"type": "string", "description": "可选，作品所属班级展示名（如“AI编程班”）"},
+    "title":      {"type": "string", "description": "作品名"},
+    "note":       {"type": "string", "description": "一句话说明"},
+    "state":      {"type": "string", "description": "作品状态（已完成 / 进行中 / 已同步 / 已收录 / 已封版 / 配套材料）"},
+    "url":        {"type": "string", "description": "作品地址"},
+    "action":     {"type": "string", "description": "可选，链接文案（如“打开作品 →”）"},
     "artifact_ref": {"type": "string", "description": "可选，→ 办公云 Artifact.id"}
   },
   "required": ["id", "learner_id", "class_id", "title", "note", "state", "url"]

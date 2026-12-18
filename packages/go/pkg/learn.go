@@ -15,11 +15,14 @@ const (
 )
 
 // Learner is the learning-domain learner entity.
+// Display fields (name / badge / note) feed learner-facing projections such as
+// the works showcase; account profile data still lives in the identity cloud.
 type Learner struct {
 	ID     string `json:"id"`
 	UserID string `json:"user_id,omitempty"`
-	// Deprecated: legacy Schedule reference, frozen until the old interfaces are retired.
-	ScheduleID string `json:"schedule_id,omitempty"`
+	Name   string `json:"name,omitempty"`
+	Badge  string `json:"badge,omitempty"`
+	Note   string `json:"note,omitempty"`
 }
 
 // Class is a learning class: the organizing object for teaching and enrollment.
@@ -47,56 +50,17 @@ type Enrollment struct {
 }
 
 // LearnArtifact is a learner work produced in a class. It references the office
-// cloud Artifact by artifact_ref without copying that entity.
+// cloud Artifact by artifact_ref without copying that entity. ClassName is the
+// display label used by showcase pages when the class id is not shown directly.
 type LearnArtifact struct {
 	ID          string `json:"id"`
 	LearnerID   string `json:"learner_id"`
 	ClassID     string `json:"class_id"`
+	ClassName   string `json:"class_name,omitempty"`
 	Title       string `json:"title"`
 	Note        string `json:"note"`
 	State       string `json:"state"`
 	URL         string `json:"url"`
 	Action      string `json:"action,omitempty"`
 	ArtifactRef string `json:"artifact_ref,omitempty"`
-}
-
-// CompletionStatus is the binary completion status enum.
-//
-// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-type CompletionStatus string
-
-const (
-	CompletionStatusCompleted    CompletionStatus = "completed"
-	CompletionStatusNotCompleted CompletionStatus = "not_completed"
-)
-
-// Completion records whether a learner has completed a task.
-//
-// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-type Completion struct {
-	ID        string           `json:"id"`
-	LearnerID string           `json:"learner_id"`
-	TaskID    string           `json:"task_id"`
-	Status    CompletionStatus `json:"status"`
-	CreatedAt string           `json:"created_at,omitempty"`
-	UpdatedAt string           `json:"updated_at,omitempty"`
-}
-
-// Task is the smallest self-contained learning-by-doing unit.
-//
-// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-type Task struct {
-	ID          string `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
-}
-
-// Schedule is an ordered collection of tasks.
-//
-// Deprecated: frozen legacy model; remove when the old interfaces are retired.
-type Schedule struct {
-	ID          string `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description,omitempty"`
-	Tasks       []Task `json:"tasks"`
 }
