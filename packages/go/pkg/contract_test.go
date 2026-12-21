@@ -73,6 +73,12 @@ func TestContractClass(t *testing.T) {
 	if class.ID != "demo-programming-1" || class.Status != learn.ClassStatusRecruiting || class.Quota != "免费 3~5 名" {
 		t.Fatalf("class = %+v", class)
 	}
+	if class.Signup == nil || class.Signup.Label != "发邮件报名" || class.Signup.Href != "mailto:class@quanttide.cn" {
+		t.Fatalf("class signup = %+v", class.Signup)
+	}
+	if class.Note != "班级备注" || len(class.Sections) != 1 || class.Sections[0].Label != "安排" || len(class.Sections[0].Items) != 2 {
+		t.Fatalf("class display = %+v", class)
+	}
 	if !reflect.DeepEqual(roundTrip(t, class), class) {
 		t.Fatalf("class round-trip mismatch")
 	}

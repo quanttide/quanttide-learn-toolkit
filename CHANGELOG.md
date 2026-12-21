@@ -4,6 +4,7 @@
 
 ### Added
 
+- Class 新增展示投影字段 `signup`（label / href）、`note`、`sections`（label / items）：Go / TypeScript / Rust 模型、JSON Schema 与 fixture 同步；原 qtclass 侧车班级展示投影归位 Class
 - 新增 Class、Enrollment、LearnArtifact 三语言模型与 JSON Schema / fixture 契约测试
 - 新增 ClassStatus 三态枚举（recruiting / running / closed）
 - Learner 新增展示字段 `name`、`badge`、`note`；LearnArtifact 新增 `class_name` 班级展示名

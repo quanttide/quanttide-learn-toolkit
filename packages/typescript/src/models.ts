@@ -24,7 +24,23 @@ export interface Learner {
   note?: string;
 }
 
-/** Class（班级）：教学组织与招生的核心对象；展示投影留在 qtclass。 */
+/** ClassSignup（班级报名入口展示投影）。 */
+export interface ClassSignup {
+  /** 报名入口文案 */
+  label: string;
+  /** 报名入口链接 */
+  href: string;
+}
+
+/** ClassSection（班级分区块展示投影）。 */
+export interface ClassSection {
+  /** 区块标题 */
+  label: string;
+  /** 区块条目 */
+  items: string[];
+}
+
+/** Class（班级）：教学组织与招生的核心对象；展示投影随 Class 实体。 */
 export interface Class {
   /** 班级标识（与 qtclass 侧车班级 id 一致） */
   id: string;
@@ -42,6 +58,12 @@ export interface Class {
   window?: string;
   /** 可选，报名条件（自由文案） */
   apply?: string;
+  /** 可选，报名入口展示投影 */
+  signup?: ClassSignup;
+  /** 可选，班级备注展示投影 */
+  note?: string;
+  /** 可选，班级分区块展示投影 */
+  sections?: ClassSection[];
   /** 创建时间（ISO 8601） */
   created_at?: string;
   /** 更新时间（ISO 8601） */

@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "type": "object",
   "title": "Class",
-  "description": "学习班级：教学组织与招生的核心对象；课程内容归属课程云，展示投影留在 qtclass。",
+  "description": "学习班级：教学组织与招生的核心对象；课程内容归属课程云，展示投影（signup / note / sections）随班级实体。",
   "properties": {
-    "id":         {"type": "string", "description": "班级标识（与 qtclass 侧车班级 id 一致）"},
+    "id":         {"type": "string", "description": "班级标识（与 qtclass 班级 id 一致）"},
     "course":     {"type": "string", "description": "→ 课程云 Course.id"},
     "name":       {"type": "string", "description": "班级名称"},
     "status":     {"type": "string", "enum": ["recruiting", "running", "closed"], "description": "三态，只进不退、逐级迁移"},
@@ -12,6 +12,9 @@
     "quota":      {"type": "string", "description": "可选，招生限额（自由文案，如“免费 3~5 名”）"},
     "window":     {"type": "string", "description": "可选，报名窗口（自由文案）"},
     "apply":      {"type": "string", "description": "可选，报名条件（自由文案）"},
+    "signup":     {"type": "object", "description": "可选，报名入口展示投影", "properties": {"label": {"type": "string"}, "href": {"type": "string"}}, "required": ["label", "href"]},
+    "note":       {"type": "string", "description": "可选，班级备注展示投影"},
+    "sections":   {"type": "array", "description": "可选，班级分区块展示投影", "items": {"type": "object", "properties": {"label": {"type": "string"}, "items": {"type": "array", "items": {"type": "string"}}}, "required": ["label", "items"]}},
     "created_at": {"type": "string", "description": "创建时间（ISO 8601）"},
     "updated_at": {"type": "string", "description": "更新时间（ISO 8601）"}
   },

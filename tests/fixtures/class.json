@@ -7,6 +7,9 @@
   "quota": "免费 3~5 名",
   "window": "每月 1 日起开放",
   "apply": "按第 1 课交成品：一份示例成品",
+  "signup": { "label": "发邮件报名", "href": "mailto:class@quanttide.cn" },
+  "note": "班级备注",
+  "sections": [{ "label": "安排", "items": ["第 1 周", "第 2 周"] }],
   "created_at": "2026-01-01T00:00:00Z",
   "updated_at": "2026-01-01T00:00:00Z"
 }

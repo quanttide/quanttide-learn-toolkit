@@ -28,6 +28,20 @@ pub struct Learner {
     pub note: Option<String>,
 }
 
+/// Enrollment entry display projection of a class.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClassSignup {
+    pub label: String,
+    pub href: String,
+}
+
+/// Display projection block of a class (schedule / organization / etc.).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClassSection {
+    pub label: String,
+    pub items: Vec<String>,
+}
+
 /// Learning class: the organizing object for teaching and enrollment.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Class {
@@ -43,6 +57,12 @@ pub struct Class {
     pub window: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub apply: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub signup: Option<ClassSignup>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sections: Option<Vec<ClassSection>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

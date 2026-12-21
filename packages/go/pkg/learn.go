@@ -25,19 +25,35 @@ type Learner struct {
 	Note   string `json:"note,omitempty"`
 }
 
+// ClassSignup is the enrollment entry display projection of a class.
+type ClassSignup struct {
+	Label string `json:"label"`
+	Href  string `json:"href"`
+}
+
+// ClassSection is a display projection block of a class (schedule / organization / etc.).
+type ClassSection struct {
+	Label string   `json:"label"`
+	Items []string `json:"items"`
+}
+
 // Class is a learning class: the organizing object for teaching and enrollment.
-// Course content stays in the course cloud; display projections stay in qtclass.
+// Course content stays in the course cloud; display projections (signup / note / sections)
+// belong to the class entity in the learning cloud.
 type Class struct {
-	ID        string      `json:"id"`
-	Course    string      `json:"course"`
-	Name      string      `json:"name"`
-	Status    ClassStatus `json:"status"`
-	Start     string      `json:"start,omitempty"`
-	Quota     string      `json:"quota,omitempty"`
-	Window    string      `json:"window,omitempty"`
-	Apply     string      `json:"apply,omitempty"`
-	CreatedAt string      `json:"created_at,omitempty"`
-	UpdatedAt string      `json:"updated_at,omitempty"`
+	ID        string         `json:"id"`
+	Course    string         `json:"course"`
+	Name      string         `json:"name"`
+	Status    ClassStatus    `json:"status"`
+	Start     string         `json:"start,omitempty"`
+	Quota     string         `json:"quota,omitempty"`
+	Window    string         `json:"window,omitempty"`
+	Apply     string         `json:"apply,omitempty"`
+	Signup    *ClassSignup   `json:"signup,omitempty"`
+	Note      string         `json:"note,omitempty"`
+	Sections  []ClassSection `json:"sections,omitempty"`
+	CreatedAt string         `json:"created_at,omitempty"`
+	UpdatedAt string         `json:"updated_at,omitempty"`
 }
 
 // Enrollment records that a learner belongs to a class.
