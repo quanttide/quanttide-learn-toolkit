@@ -14,13 +14,15 @@ export type ClassStatus = "recruiting" | "running" | "closed";
 export interface Learner {
   /** 本领域学习者 ID */
   id: string;
-  /** 可选，qtcloud-auth sub；报名建立学员时必填 */
+  /** 可选，qtcloud-auth sub；非空时与学习者一一对应 */
   user_id?: string;
   /** 可选，展示名称（真名口径） */
   name?: string;
   /** 可选，学员卡右上角计数文案 */
   badge?: string;
-  /** 可选，学员卡导语 */
+  /** 可选，学员卡导语（公开展示） */
+  bio?: string;
+  /** 可选，内部管理备注（不进入匿名公开读） */
   note?: string;
 }
 
@@ -102,6 +104,6 @@ export interface LearnArtifact {
   url: string;
   /** 可选，链接文案（如“打开作品 →”） */
   action?: string;
-  /** 可选，→ 办公云 Artifact.id */
-  artifact_ref?: string;
+  /** 可选，→ 办公云 Artifact.id 列表；一个学习成果可关联多个产物 */
+  artifact_refs?: string[];
 }

@@ -46,7 +46,8 @@ describe("contract", () => {
     expect(learner.user_id).toBe("6f9619ff-8b86-d011-b42d-00cf4fc964ff");
     expect(learner.name).toBe("张三");
     expect(learner.badge).toBe("1 个游戏");
-    expect(learner.note).toBe("课堂作品示例");
+    expect(learner.bio).toBe("2026 秋季班");
+    expect(learner.note).toBe("内部备注");
     expect(roundTrip(learner)).toEqual(learner);
   });
 
@@ -78,7 +79,10 @@ describe("contract", () => {
     expect(artifact.class_id).toBe("demo-programming-1");
     expect(artifact.class_name).toBe("AI编程班");
     expect(artifact.action).toBe("打开作品 →");
-    expect(artifact.artifact_ref).toBe("artifact-office-1");
+    expect(artifact.artifact_refs).toEqual([
+      "artifact-office-1",
+      "artifact-office-2",
+    ]);
     expect(roundTrip(artifact)).toEqual(artifact);
   });
 });

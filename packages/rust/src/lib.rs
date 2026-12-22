@@ -25,6 +25,8 @@ pub struct Learner {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub badge: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub bio: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
 }
 
@@ -79,7 +81,7 @@ pub struct Enrollment {
     pub created_at: Option<String>,
 }
 
-/// Learner work produced in a class, referencing an office-cloud Artifact.
+/// Learner work produced in a class, referencing office-cloud Artifacts.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LearnArtifact {
     pub id: String,
@@ -94,5 +96,5 @@ pub struct LearnArtifact {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub action: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub artifact_ref: Option<String>,
+    pub artifact_refs: Option<Vec<String>>,
 }

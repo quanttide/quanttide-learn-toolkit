@@ -45,7 +45,8 @@ fn learner_contract() {
     );
     assert_eq!(learner.name.as_deref(), Some("张三"));
     assert_eq!(learner.badge.as_deref(), Some("1 个游戏"));
-    assert_eq!(learner.note.as_deref(), Some("课堂作品示例"));
+    assert_eq!(learner.bio.as_deref(), Some("2026 秋季班"));
+    assert_eq!(learner.note.as_deref(), Some("内部备注"));
     assert_eq!(round_trip(&learner), learner);
 }
 
@@ -81,6 +82,12 @@ fn learn_artifact_contract() {
     assert_eq!(artifact.class_id, "demo-programming-1");
     assert_eq!(artifact.class_name.as_deref(), Some("AI编程班"));
     assert_eq!(artifact.action.as_deref(), Some("打开作品 →"));
-    assert_eq!(artifact.artifact_ref.as_deref(), Some("artifact-office-1"));
+    assert_eq!(
+        artifact.artifact_refs.as_ref(),
+        Some(&vec![
+            "artifact-office-1".to_string(),
+            "artifact-office-2".to_string()
+        ])
+    );
     assert_eq!(round_trip(&artifact), artifact);
 }

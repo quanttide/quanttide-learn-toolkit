@@ -15,13 +15,15 @@ const (
 )
 
 // Learner is the learning-domain learner entity.
-// Display fields (name / badge / note) feed learner-facing projections such as
-// the works showcase; account profile data still lives in the identity cloud.
+// Display fields (name / badge / bio) feed learner-facing projections such as
+// the works showcase; note is an internal remark and is not publicly exposed.
+// Account profile data still lives in the identity cloud.
 type Learner struct {
 	ID     string `json:"id"`
 	UserID string `json:"user_id,omitempty"`
 	Name   string `json:"name,omitempty"`
 	Badge  string `json:"badge,omitempty"`
+	Bio    string `json:"bio,omitempty"`
 	Note   string `json:"note,omitempty"`
 }
 
@@ -65,18 +67,18 @@ type Enrollment struct {
 	CreatedAt string `json:"created_at,omitempty"`
 }
 
-// LearnArtifact is a learner work produced in a class. It references the office
-// cloud Artifact by artifact_ref without copying that entity. ClassName is the
+// LearnArtifact is a learner work produced in a class. It references office cloud
+// Artifacts by artifact_refs without copying those entities. ClassName is the
 // display label used by showcase pages when the class id is not shown directly.
 type LearnArtifact struct {
-	ID          string `json:"id"`
-	LearnerID   string `json:"learner_id"`
-	ClassID     string `json:"class_id"`
-	ClassName   string `json:"class_name,omitempty"`
-	Title       string `json:"title"`
-	Note        string `json:"note"`
-	State       string `json:"state"`
-	URL         string `json:"url"`
-	Action      string `json:"action,omitempty"`
-	ArtifactRef string `json:"artifact_ref,omitempty"`
+	ID           string   `json:"id"`
+	LearnerID    string   `json:"learner_id"`
+	ClassID      string   `json:"class_id"`
+	ClassName    string   `json:"class_name,omitempty"`
+	Title        string   `json:"title"`
+	Note         string   `json:"note"`
+	State        string   `json:"state"`
+	URL          string   `json:"url"`
+	Action       string   `json:"action,omitempty"`
+	ArtifactRefs []string `json:"artifact_refs,omitempty"`
 }

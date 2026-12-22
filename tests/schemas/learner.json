@@ -5,10 +5,11 @@
   "description": "学习管理领域的学习者主体，不复制账号资料；展示字段服务学员侧投影。",
   "properties": {
     "id":      {"type": "string", "description": "本领域学习者 ID"},
-    "user_id": {"type": "string", "description": "可选，qtcloud-auth sub；报名建立学员时必填"},
+    "user_id": {"type": "string", "description": "可选，qtcloud-auth sub；非空时与学习者一一对应"},
     "name":    {"type": "string", "description": "可选，展示名称（真名口径）"},
     "badge":   {"type": "string", "description": "可选，学员卡右上角计数文案"},
-    "note":    {"type": "string", "description": "可选，学员卡导语"}
+    "bio":     {"type": "string", "description": "可选，学员卡导语（公开展示）"},
+    "note":    {"type": "string", "description": "可选，内部管理备注（不进入匿名公开读）"}
   },
   "required": ["id"]
 }

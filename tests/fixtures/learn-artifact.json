@@ -8,5 +8,5 @@
   "state": "已完成",
   "url": "https://example.com/works/chuanchuan",
   "action": "打开作品 →",
-  "artifact_ref": "artifact-office-1"
+  "artifact_refs": ["artifact-office-1", "artifact-office-2"]
 }

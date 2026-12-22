@@ -55,7 +55,7 @@ func TestContractLearner(t *testing.T) {
 	if learner.ID != "550e8400-e29b-41d4-a716-446655440000" || learner.UserID != "6f9619ff-8b86-d011-b42d-00cf4fc964ff" {
 		t.Fatalf("learner = %+v", learner)
 	}
-	if learner.Name != "张三" || learner.Badge != "1 个游戏" || learner.Note != "课堂作品示例" {
+	if learner.Name != "张三" || learner.Badge != "1 个游戏" || learner.Bio != "2026 秋季班" || learner.Note != "内部备注" {
 		t.Fatalf("learner display = %+v", learner)
 	}
 	if !reflect.DeepEqual(roundTrip(t, learner), learner) {
@@ -106,7 +106,7 @@ func TestContractLearnArtifact(t *testing.T) {
 	if err := json.Unmarshal(data, &artifact); err != nil {
 		t.Fatal(err)
 	}
-	if artifact.ID != "artifact-chuanchuan" || artifact.ClassID != "demo-programming-1" || artifact.ClassName != "AI编程班" || artifact.Action != "打开作品 →" || artifact.ArtifactRef != "artifact-office-1" {
+	if artifact.ID != "artifact-chuanchuan" || artifact.ClassID != "demo-programming-1" || artifact.ClassName != "AI编程班" || artifact.Action != "打开作品 →" || !reflect.DeepEqual(artifact.ArtifactRefs, []string{"artifact-office-1", "artifact-office-2"}) {
 		t.Fatalf("learn-artifact = %+v", artifact)
 	}
 	if !reflect.DeepEqual(roundTrip(t, artifact), artifact) {

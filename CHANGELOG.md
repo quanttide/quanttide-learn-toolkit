@@ -8,10 +8,13 @@
 - 新增 Class、Enrollment、LearnArtifact 三语言模型与 JSON Schema / fixture 契约测试
 - 新增 ClassStatus 三态枚举（recruiting / running / closed）
 - Learner 新增展示字段 `name`、`badge`、`note`；LearnArtifact 新增 `class_name` 班级展示名
+- Learner 新增 `bio` 公开展示介绍，`note` 收为内部备注；公开学员卡投影为 `name`、`badge`、`bio`
+- LearnArtifact 改为 `artifact_refs` 列表，支持关联多个办公产物；单值 `artifact_ref` 废弃
 
 ### Changed
 
 - Learner 契约移除 `schedule_id`；展示字段服务学员侧投影，账号资料仍归身份云
+- 契约字段 `artifact_ref` → `artifact_refs` 属破坏性变更，消费方需按新字段迁移
 
 ### Removed
 

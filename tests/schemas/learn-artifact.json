@@ -13,7 +13,12 @@
     "state":      {"type": "string", "description": "作品状态（已完成 / 进行中 / 已同步 / 已收录 / 已封版 / 配套材料）"},
     "url":        {"type": "string", "description": "作品地址"},
     "action":     {"type": "string", "description": "可选，链接文案（如“打开作品 →”）"},
-    "artifact_ref": {"type": "string", "description": "可选，→ 办公云 Artifact.id"}
+    "artifact_refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true,
+      "description": "可选，→ 办公云 Artifact.id 列表；一个学习成果可关联多个办公产物"
+    }
   },
   "required": ["id", "learner_id", "class_id", "title", "note", "state", "url"]
 }

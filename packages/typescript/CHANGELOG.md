@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `Learner.bio` 公开展示介绍；`note` 收为内部管理备注
+- `LearnArtifact.artifact_refs` 支持关联多个办公产物
+
+### Changed
+
+- 破坏性：`LearnArtifact.artifact_ref` 单值字段改为 `artifact_refs` 列表
+
 ## 0.1.0 - 2026-08-31
 
 ### Added
